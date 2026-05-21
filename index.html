@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delete Account – G-Bazaar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0d0b;
+      --surface: #1a1713;
+      --border: #2e2a24;
+      --accent: #e8a838;
+      --accent-dim: #c4882a;
+      --text: #f0ebe3;
+      --muted: #9a9185;
+      --danger: #e05c5c;
+      --danger-dim: #c04040;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      background-image:
+        radial-gradient(ellipse 60% 40% at 80% 10%, rgba(232,168,56,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 10% 90%, rgba(224,92,92,0.05) 0%, transparent 50%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Logo / Brand */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 2.5rem;
+    }
+    .brand-icon {
+      width: 40px; height: 40px;
+      background: var(--accent);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.5rem 2rem;
+    }
+
+    .card-header {
+      margin-bottom: 1.8rem;
+    }
+    .card-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+    .card-header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .warning-box {
+      background: rgba(224,92,92,0.08);
+      border: 1px solid rgba(224,92,92,0.25);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.8rem;
+      font-size: 0.88rem;
+      color: #f0a0a0;
+      line-height: 1.55;
+    }
+    .warning-box strong { color: var(--danger); }
+
+    /* Form */
+    .field { margin-bottom: 1.25rem; }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 0.4rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      padding: 0.75rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+    input::placeholder, textarea::placeholder { color: #5a5450; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+    textarea { resize: vertical; min-height: 90px; }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239a9185' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      cursor: pointer;
+    }
+
+    .checkbox-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 18px; height: 18px;
+      min-width: 18px;
+      margin-top: 2px;
+      accent-color: var(--danger);
+      cursor: pointer;
+      padding: 0;
+      border-radius: 4px;
+    }
+    .checkbox-row span {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: 0.02em;
+    }
+    .btn-submit:hover { background: var(--danger-dim); }
+    .btn-submit:active { transform: scale(0.98); }
+    .btn-submit:disabled { background: #5a3535; color: #9a7070; cursor: not-allowed; }
+
+    /* Success state */
+    .success {
+      display: none;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .success-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .success h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .success p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: #5a5450;
+    }
+    .footer-note a { color: var(--accent); text-decoration: none; }
+    .footer-note a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand">
+      <div class="brand-icon">🛍️</div>
+      <span class="brand-name">G-Bazaar</span>
+    </div>
+
+    <div class="card">
+      <!-- Form View -->
+      <div id="formView">
+        <div class="card-header">
+          <h1>Delete Account</h1>
+          <p>Submit this form to request permanent deletion of your G-Bazaar account and all associated data.</p>
+        </div>
+
+        <div class="warning-box">
+          <strong>⚠️ This action is irreversible.</strong> All your orders, saved addresses, wishlist, and account data will be permanently deleted within <strong>30 days</strong> of your request.
+        </div>
+
+        <form id="deleteForm" onsubmit="handleSubmit(event)">
+          <div class="field">
+            <label>Registered Email Address *</label>
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="field">
+            <label>Registered Phone Number *</label>
+            <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required />
+          </div>
+
+          <div class="field">
+            <label>Reason for Deletion</label>
+            <select id="reason">
+              <option value="">— Select a reason (optional) —</option>
+              <option>I no longer use this app</option>
+              <option>Privacy concerns</option>
+              <option>Switching to another platform</option>
+              <option>Too many notifications</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Additional Comments</label>
+            <textarea id="comments" placeholder="Any additional details (optional)…"></textarea>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="confirm" onchange="toggleBtn()" />
+            <span>I understand that deleting my account is <strong style="color:#f0a0a0">permanent and cannot be undone</strong>. All my data will be erased.</span>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn" disabled>
+            Request Account Deletion
+          </button>
+        </form>
+      </div>
+
+      <!-- Success View -->
+      <div class="success" id="successView">
+        <div class="success-icon">✅</div>
+        <h2>Request Submitted</h2>
+        <p>We've received your account deletion request.<br/>Your account and data will be permanently deleted within <strong style="color:var(--text)">30 days</strong>.<br/><br/>A confirmation will be sent to your registered email.</p>
+      </div>
+    </div>
+
+    <p class="footer-note">
+      Need help? Contact us at <a href="mailto:support@gbazaar.com">support@gbazaar.com</a>
+    </p>
+  </div>
+
+  <script>
+    function toggleBtn() {
+      document.getElementById('submitBtn').disabled = !document.getElementById('confirm').checked;
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      // Here you would normally POST to your backend
+      // e.g. fetch('/api/delete-account', { method: 'POST', body: ... })
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('successView').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
